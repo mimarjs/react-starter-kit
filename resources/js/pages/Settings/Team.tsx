@@ -117,13 +117,15 @@ export default function Team({ team, role, members, invitations, can, auth, flas
                             {({ errors, processing }) => (
                                 <>
                                     <TextField label="Email address" name="email" type="email" required error={errors.email} />
-                                    <label className="grid gap-1.5 text-sm font-medium">
-                                        Role
-                                        <select name="role" defaultValue="member" className={select}>
+                                    <div className="grid gap-1.5">
+                                        <label htmlFor="role" className="text-sm font-medium">
+                                            Role
+                                        </label>
+                                        <select id="role" name="role" defaultValue="member" className={select}>
                                             <option value="member">Member</option>
                                             <option value="admin">Admin</option>
                                         </select>
-                                    </label>
+                                    </div>
                                     <div>
                                         <Button disabled={processing}>Invite</Button>
                                     </div>

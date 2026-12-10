@@ -17,7 +17,7 @@ export default function Teams({ teams, flash }: PageProps<typeof index>) {
                 <div className="grid gap-5">
                     {flash.status !== null && <Status>{flash.status}</Status>}
                     <ul className="divide-y divide-zinc-200 dark:divide-zinc-800">
-                        {teams.map((team) => (
+                        {teams!.all.map((team) => (
                             <li key={team.id} className="flex items-center justify-between gap-4 py-3">
                                 <Link
                                     href={routes.settings.teams.show({ team: team.id })}
