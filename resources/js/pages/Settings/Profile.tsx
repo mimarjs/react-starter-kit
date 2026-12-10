@@ -53,6 +53,19 @@ export default function Profile({ auth, flash }: PageProps<typeof edit>) {
                 >
                     {({ errors, processing }) => (
                         <>
+                            {/* @social-login */}
+                            {auth.hasPassword && (
+                                <TextField
+                                    label="Password"
+                                    name="password"
+                                    type="password"
+                                    autoComplete="current-password"
+                                    required
+                                    error={errors.password}
+                                />
+                            )}
+                            {/* @else */}
+                            {/*
                             <TextField
                                 label="Password"
                                 name="password"
@@ -61,6 +74,8 @@ export default function Profile({ auth, flash }: PageProps<typeof edit>) {
                                 required
                                 error={errors.password}
                             />
+                            */}
+                            {/* @end */}
                             <div>
                                 <Button variant="danger" disabled={processing}>
                                     Delete the account
