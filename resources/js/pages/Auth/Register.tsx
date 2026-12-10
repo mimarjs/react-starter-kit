@@ -1,6 +1,7 @@
 import { Form } from '@inertiajs/react'
 import { routes } from 'app/generated/routes'
 import { Button } from 'app/resources/js/components/button.tsx'
+import { SocialLogin } from 'app/resources/js/components/social-login.tsx' // @social-login
 import { TextField } from 'app/resources/js/components/text-field.tsx'
 import { TextLink } from 'app/resources/js/components/text-link.tsx'
 import AuthLayout from 'app/resources/js/layouts/auth-layout.tsx'
@@ -16,6 +17,9 @@ export default function Register() {
                 </>
             }
         >
+            {/* @social-login */}
+            <SocialLogin />
+            {/* @end */}
             <Form action={routes.auth.register.store()} resetOnSuccess={['password', 'passwordConfirmation']} className="grid gap-5">
                 {({ errors, processing }) => (
                     <>

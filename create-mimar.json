@@ -12,6 +12,13 @@
             "tests/feature/settings/two-factor.test.ts"
         ],
         "teams": [],
-        "social-login": []
+        "social-login": [
+            "app/http/handlers/auth/social-login.ts",
+            "app/models/social-account.ts",
+            "database/migrations/2026_01_01_000004_create_social_accounts_table.ts",
+            "resources/js/components/social-login.tsx",
+            "resources/js/pages/Settings/SetPassword.tsx",
+            "tests/feature/auth/social-login.test.ts"
+        ]
     }
 }

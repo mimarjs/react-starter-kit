@@ -14,15 +14,17 @@ export const app = Application.configure({ basePath: `${import.meta.dirname}/..`
     .withAuth((auth) => {
         auth.session(User)
         // Where authenticate() sends a guest, guest() a signed-in user, and verified() an unverified one.
+        // @two-factor
+        // And where confirmPassword() asks for the password again.
         auth.pages({
             login: login.create,
             home: dashboard.show,
             verificationNotice: verification.show,
-            // @two-factor
-            // And where confirmPassword() asks for the password again.
             confirmPassword: confirmation.create,
-            // @end
         })
+        // @else
+        // auth.pages({ login: login.create, home: dashboard.show, verificationNotice: verification.show })
+        // @end
     })
     .withRouting((routing) => {
         routing.web(web).health('/up')

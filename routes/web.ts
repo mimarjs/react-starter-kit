@@ -6,6 +6,7 @@ import * as confirmation from 'app/http/handlers/auth/confirm-password' // @two-
 import * as login from 'app/http/handlers/auth/login'
 import * as password from 'app/http/handlers/auth/password'
 import * as register from 'app/http/handlers/auth/register'
+import * as socialLogin from 'app/http/handlers/auth/social-login' // @social-login
 import * as twoFactorChallenge from 'app/http/handlers/auth/two-factor-challenge' // @two-factor
 import * as verification from 'app/http/handlers/auth/verification'
 import * as dashboard from 'app/http/handlers/dashboard'
@@ -27,6 +28,10 @@ export default (route: Router) => {
         route.post('/forgot-password', password.store).middleware(throttle({ perMinute: 6 }))
         route.get('/reset-password/{token}', password.edit)
         route.put('/reset-password', password.update)
+        // @social-login
+        route.get('/auth/{provider}/redirect', socialLogin.create)
+        route.get('/auth/{provider}/callback', socialLogin.store)
+        // @end
         // @two-factor
         route.get('/two-factor-challenge', twoFactorChallenge.create)
         route.post('/two-factor-challenge', twoFactorChallenge.store)

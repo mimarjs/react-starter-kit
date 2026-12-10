@@ -4,6 +4,7 @@ import { inertia } from 'mimarjs/inertia'
 import { redirectRoute } from 'mimarjs/routing'
 import { anyone, input, v, ValidationError } from 'mimarjs/validation'
 import { signIn } from 'app/actions/sign-in'
+import * as socialLogin from 'app/http/handlers/auth/social-login' // @social-login
 import { email } from 'app/http/inputs/email'
 import * as welcome from 'app/http/handlers/welcome'
 
@@ -15,7 +16,11 @@ const Login = input({
 }).authorize(anyone)
 
 export function create(_request: HttpRequest) {
-    return inertia.render('Auth/Login')
+    // @social-login
+    return inertia.render('Auth/Login', { providers: socialLogin.providers() })
+    // @else
+    // return inertia.render('Auth/Login')
+    // @end
 }
 
 /**

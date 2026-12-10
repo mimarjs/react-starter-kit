@@ -5,7 +5,11 @@ export class User extends Model('users', {
     name: column.string(),
     email: column.string(),
     emailVerifiedAt: column.timestamp().nullable(),
-    password: column.password(),
+    // @social-login
+    password: column.password().nullable(),
+    // @else
+    // password: column.password(),
+    // @end
     rememberToken: column.string().nullable().hidden(),
     // @two-factor
     twoFactorSecret: column.encrypted().nullable(),

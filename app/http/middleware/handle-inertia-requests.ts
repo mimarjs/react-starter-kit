@@ -11,7 +11,15 @@ export const HandleInertiaRequests = inertia.middleware({
     // Props every page gets.
     share: () => ({
         name: config().app.name,
-        auth: { user: auth.user() },
+        // @social-login
+        auth: {
+            user: auth.user(),
+            // False for a user who signed up through a social login provider and has set no password.
+            hasPassword: (auth.user()?.password ?? null) !== null,
+        },
+        // @else
+        // auth: { user: auth.user() },
+        // @end
         flash: { status: flash.get<string>('status') ?? null },
     }),
 })
