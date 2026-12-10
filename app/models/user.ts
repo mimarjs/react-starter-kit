@@ -11,6 +11,7 @@ export class User extends Model('users', {
     // password: column.password(),
     // @end
     rememberToken: column.string().nullable().hidden(),
+    currentTeamId: column.foreignId().nullable(), // @teams
     // @two-factor
     twoFactorSecret: column.encrypted().nullable(),
     twoFactorRecoveryCodes: column.encrypted<string[]>().nullable(),

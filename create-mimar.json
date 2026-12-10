@@ -11,7 +11,24 @@
             "tests/feature/auth/two-factor-challenge.test.ts",
             "tests/feature/settings/two-factor.test.ts"
         ],
-        "teams": [],
+        "teams": [
+            "app/actions/teams.ts",
+            "app/http/handlers/current-team.ts",
+            "app/http/handlers/settings/team-invitations.ts",
+            "app/http/handlers/settings/team-members.ts",
+            "app/http/handlers/settings/teams.ts",
+            "app/mail/",
+            "app/models/membership.ts",
+            "app/models/team-invitation.ts",
+            "app/models/team.ts",
+            "app/policies/",
+            "database/migrations/2026_01_01_000005_create_teams_tables.ts",
+            "resources/js/components/team-switcher.tsx",
+            "resources/js/pages/Settings/Team.tsx",
+            "resources/js/pages/Settings/Teams.tsx",
+            "tests/feature/settings/team-invitations.test.ts",
+            "tests/feature/settings/teams.test.ts"
+        ],
         "social-login": [
             "app/http/handlers/auth/social-login.ts",
             "app/models/social-account.ts",

@@ -3,6 +3,7 @@ import type { SharedProps } from 'mimarjs/client'
 import type { ReactNode } from 'react'
 import { routes } from 'app/generated/routes'
 import { Logo } from 'app/resources/js/components/logo.tsx'
+import { TeamSwitcher } from 'app/resources/js/components/team-switcher.tsx' // @teams
 
 /** The pages of a signed-in user: a bar at the top, the page below. */
 export default function AppLayout({ title, children }: { title: string; children: ReactNode }) {
@@ -24,7 +25,16 @@ export default function AppLayout({ title, children }: { title: string; children
                     <Link href={routes.settings.profile.edit()} className={link}>
                         Settings
                     </Link>
+                    {/* @teams */}
+                    <div className="ms-auto">
+                        <TeamSwitcher />
+                    </div>
+                    <span className="text-sm text-zinc-600 dark:text-zinc-400">{auth.user?.name}</span>
+                    {/* @else */}
+                    {/*
                     <span className="ms-auto text-sm text-zinc-600 dark:text-zinc-400">{auth.user?.name}</span>
+                    */}
+                    {/* @end */}
                     <Link href={routes.auth.login.destroy()} as="button" className={link}>
                         Sign out
                     </Link>

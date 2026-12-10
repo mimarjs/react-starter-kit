@@ -1,5 +1,6 @@
 // Making a new user. Every way of signing up comes here, so what a new user starts with is decided in one place.
 import type { Password } from 'mimarjs/hash'
+import { createPersonalTeam } from 'app/actions/teams' // @teams
 import { User } from 'app/models/user'
 
 export interface NewUser {
@@ -18,5 +19,6 @@ export interface NewUser {
 /** Makes the user. */
 export async function createUser(values: NewUser): Promise<User> {
     const user = await User.create(values)
+    await createPersonalTeam(user) // @teams
     return user
 }

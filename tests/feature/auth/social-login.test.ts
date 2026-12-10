@@ -4,6 +4,7 @@ import { AccessDeniedError, type FakeSocialUser, socialite } from 'mimarjs/socia
 import { unverified, users } from 'app/database/factories/user'
 import { withTwoFactor } from 'app/database/factories/user' // @two-factor
 import { SocialAccount } from 'app/models/social-account'
+import { Team } from 'app/models/team' // @teams
 import { User } from 'app/models/user'
 import { test } from 'app/tests/setup'
 import { browser, signIn } from 'app/tests/support'
@@ -111,5 +112,14 @@ test('with two-factor authentication on, a social sign-in asks for the code too'
     await app.assertGuest()
     ;(await app.post('/two-factor-challenge', { form: { code: twoFactor.code(ada.twoFactorSecret!) } })).assertRedirect('/dashboard')
     await app.assertAuthenticated(ada)
+})
+// @end
+// @teams
+
+test('a new account gets a personal team, as signing up does', async (app) => {
+    github()
+    await app.get('/auth/github/callback')
+    const ada = await User.query().where('email', 'ada@example.com').firstOrFail()
+    assert.equal((await Team.findOrFail(ada.currentTeamId!)).name, 'Ada’s Team')
 })
 // @end

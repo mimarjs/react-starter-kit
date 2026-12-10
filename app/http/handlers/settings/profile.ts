@@ -4,6 +4,7 @@ import { back, type HttpRequest } from 'mimarjs/http'
 import { inertia } from 'mimarjs/inertia'
 import { redirectRoute } from 'mimarjs/routing'
 import { authenticated, input, v, ValidationError } from 'mimarjs/validation'
+import { deleteOwnedTeams } from 'app/actions/teams' // @teams
 import * as emailVerification from 'app/http/handlers/auth/verification'
 import * as welcome from 'app/http/handlers/welcome'
 import { email } from 'app/http/inputs/email'
@@ -45,6 +46,7 @@ export async function destroy(request: HttpRequest) {
     // await checkPassword(request, user)
     // @end
     await auth.logout()
+    await deleteOwnedTeams(user) // @teams
     await user.delete()
     return redirectRoute(welcome.show)
 }
