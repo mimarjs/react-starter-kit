@@ -1,7 +1,8 @@
-# Mimar application
+# Mimar React starter kit
 
-The application `npx create-mimar@latest` makes: a [Mimar](https://github.com/mimarjs/framework) server with React pages
-through Inertia, sign-up and sign-in, password reset, email verification, and account settings. Everything here is
+The application `npx create-mimar@latest my-app --starter react` makes: a [Mimar](https://github.com/mimarjs/framework)
+server with React pages through Inertia, sign-up and sign-in, password reset, email verification, and account settings.
+It is the base application, [mimarjs/mimar](https://github.com/mimarjs/mimar), plus those pages. Everything here is
 yours to change.
 
 ## Starting
