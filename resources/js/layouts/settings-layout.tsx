@@ -6,6 +6,7 @@ import AppLayout from 'app/resources/js/layouts/app-layout.tsx'
 const sections = [
     { title: 'Profile', route: routes.settings.profile.edit },
     { title: 'Password', route: routes.settings.password.edit },
+    { title: 'Two-factor authentication', route: routes.settings.twoFactor.edit }, // @two-factor
 ]
 
 /** The settings pages: their sections beside the page. */

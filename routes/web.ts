@@ -1,13 +1,17 @@
 import { authenticate, guest, verified } from 'mimarjs/auth'
+import { confirmPassword } from 'mimarjs/auth' // @two-factor
 import { throttle } from 'mimarjs/http'
 import type { Router } from 'mimarjs/routing'
+import * as confirmation from 'app/http/handlers/auth/confirm-password' // @two-factor
 import * as login from 'app/http/handlers/auth/login'
 import * as password from 'app/http/handlers/auth/password'
 import * as register from 'app/http/handlers/auth/register'
+import * as twoFactorChallenge from 'app/http/handlers/auth/two-factor-challenge' // @two-factor
 import * as verification from 'app/http/handlers/auth/verification'
 import * as dashboard from 'app/http/handlers/dashboard'
 import * as passwordSettings from 'app/http/handlers/settings/password'
 import * as profile from 'app/http/handlers/settings/profile'
+import * as twoFactor from 'app/http/handlers/settings/two-factor' // @two-factor
 import * as welcome from 'app/http/handlers/welcome'
 
 export default (route: Router) => {
@@ -23,6 +27,10 @@ export default (route: Router) => {
         route.post('/forgot-password', password.store).middleware(throttle({ perMinute: 6 }))
         route.get('/reset-password/{token}', password.edit)
         route.put('/reset-password', password.update)
+        // @two-factor
+        route.get('/two-factor-challenge', twoFactorChallenge.create)
+        route.post('/two-factor-challenge', twoFactorChallenge.store)
+        // @end
     })
 
     route.group({ middleware: [authenticate()] }, (route) => {
@@ -37,6 +45,19 @@ export default (route: Router) => {
         route.delete('/settings/profile', profile.destroy)
         route.get('/settings/password', passwordSettings.edit)
         route.put('/settings/password', passwordSettings.update).middleware(throttle({ perMinute: 6 }))
+        // @two-factor
+
+        // Asked again for the password when it was last given more than AUTH_PASSWORD_TIMEOUT ago.
+        route.get('/confirm-password', confirmation.create)
+        route.post('/confirm-password', confirmation.store).middleware(throttle({ perMinute: 6 }))
+        route.group({ middleware: [confirmPassword()] }, (route) => {
+            route.get('/settings/two-factor', twoFactor.edit)
+            route.post('/settings/two-factor', twoFactor.store)
+            route.put('/settings/two-factor', twoFactor.update).middleware(throttle({ perMinute: 6 }))
+            route.post('/settings/two-factor/recovery-codes', twoFactor.regenerate)
+            route.delete('/settings/two-factor', twoFactor.destroy)
+        })
+        // @end
 
         // The rest of the application: for users whose address is verified.
         route.group({ middleware: [verified()] }, (route) => {

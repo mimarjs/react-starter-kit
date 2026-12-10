@@ -7,6 +7,11 @@ export class User extends Model('users', {
     emailVerifiedAt: column.timestamp().nullable(),
     password: column.password(),
     rememberToken: column.string().nullable().hidden(),
+    // @two-factor
+    twoFactorSecret: column.encrypted().nullable(),
+    twoFactorRecoveryCodes: column.encrypted<string[]>().nullable(),
+    twoFactorConfirmedAt: column.timestamp().nullable(),
+    // @end
     ...column.timestamps(),
 }) {
     hasVerifiedEmail(): boolean {

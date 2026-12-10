@@ -1,0 +1,17 @@
+{
+    "options": {
+        "two-factor": [
+            "app/http/handlers/auth/confirm-password.ts",
+            "app/http/handlers/auth/two-factor-challenge.ts",
+            "app/http/handlers/settings/two-factor.ts",
+            "database/migrations/2026_01_01_000003_add_two_factor_columns_to_users_table.ts",
+            "resources/js/pages/Auth/ConfirmPassword.tsx",
+            "resources/js/pages/Auth/TwoFactorChallenge.tsx",
+            "resources/js/pages/Settings/TwoFactor.tsx",
+            "tests/feature/auth/two-factor-challenge.test.ts",
+            "tests/feature/settings/two-factor.test.ts"
+        ],
+        "teams": [],
+        "social-login": []
+    }
+}

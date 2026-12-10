@@ -3,7 +3,7 @@ import { type HttpRequest, rateLimit } from 'mimarjs/http'
 import { inertia } from 'mimarjs/inertia'
 import { redirectRoute } from 'mimarjs/routing'
 import { anyone, input, v, ValidationError } from 'mimarjs/validation'
-import * as dashboard from 'app/http/handlers/dashboard'
+import { signIn } from 'app/actions/sign-in'
 import { email } from 'app/http/inputs/email'
 import * as welcome from 'app/http/handlers/welcome'
 
@@ -19,8 +19,8 @@ export function create(_request: HttpRequest) {
 }
 
 /**
- * Signs in with an address and a password, then goes to the page the guest was sent here from, or the dashboard. Five
- * wrong tries a minute for one address from one IP, then a wait; signing in clears the count.
+ * Checks the address and password, then signs in: see app/actions/sign-in.ts. Five wrong tries a minute for one address
+ * from one IP, then a wait; the right password clears the count.
  */
 export async function store(request: HttpRequest) {
     const form = await request.validate(Login)
@@ -29,9 +29,10 @@ export async function store(request: HttpRequest) {
     if (!attempt.allowed) {
         throw ValidationError.withMessages({ email: `Too many attempts. Try again in ${attempt.retryAfter} seconds.` })
     }
-    await auth.attempt({ email: form.email, password: form.password }, { remember: form.remember === true })
+    const user = await auth.validate({ email: form.email, password: form.password })
+    if (user === null) throw ValidationError.withMessages({ email: 'These credentials do not match our records.' })
     await rateLimit.clear(key)
-    return auth.redirectIntended(dashboard.show)
+    return signIn(user, { remember: form.remember === true })
 }
 
 export async function destroy(_request: HttpRequest) {
